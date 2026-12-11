@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Donia ❤️</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(145deg,#160817,#54152f,#210b24);
+  color: white;
+  font-family: Arial,sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  text-align: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 400px;
+  padding: 35px 22px;
+  border: 1px solid #e98ba966;
+  border-radius: 25px;
+  background: #ffffff12;
+  box-shadow: 0 0 35px #ff4d8825;
+  position: relative;
+  z-index: 2;
+}
+
+h1 { color: #ffb2cf; font-size: 35px; }
+.subtitle { color: #f5cbdc; line-height: 2; }
+
+.envelope {
+  font-size: 85px;
+  margin: 25px 0;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+button {
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  background: #ed477f;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+#message {
+  display: none;
+  margin-top: 25px;
+  line-height: 2.2;
+  color: #ffe2ed;
+  animation: appear 1.5s;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  animation: float 7s linear infinite;
+  opacity: .7;
+  pointer-events: none;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.12); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+  <div style="font-size:30px">❤️ 🌹 ❤️</div>
+  <h1>For Donia</h1>
+  <p class="subtitle">
+    فيه رسالة صغيرة مخصوص ليكي...
+    <br>
+    مستعدة تفتحيها؟ 💌
+  </p>
+
+  <div class="envelope" onclick="openLetter()">💌</div>
+
+  <button onclick="openLetter()">
+    افتحي جوابك ❤️
+  </button>
+
+  <div id="message">
+    <h2 style="color:#ffabc9">إلى Donia ❤️</h2>
+    يمكن الكلام مهما كان جميل
+    مش هيقدر يوصف مكانتك عندي.
+    <br>
+    وجودك في حياتي حكاية مميزة،
+    وكل يوم فيها ذكرى تستاهل تتحفظ.
+    <br>
+    أتمنى نفضل دايمًا سبب في
+    ابتسامة بعض، وربنا يجمعنا
+    في الحلال على خير.
+    <br><br>
+    <span style="font-size:28px">❤️ ♾️ ❤️</span>
+    <h3>With Love</h3>
+  </div>
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("message").style.display = "block";
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = ["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (15+Math.random()*20)+"px";
+  heart.style.animationDuration = (5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(),10000);
+}
+
+setInterval(createHeart,500);
+</script>
+</body>
+  </html>
+  
