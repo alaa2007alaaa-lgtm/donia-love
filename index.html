@@ -3,64 +3,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For Donia ❤️</title>
+<title>لدنيا ❤️</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(145deg,#160817,#54152f,#210b24);color:white;font-family:Arial,sans-serif;overflow-x:hidden;text-align:center;padding:20px 0}
-.card{width:90%;max-width:400px;padding:35px 22px;border:1px solid #e98ba966;border-radius:25px;background:#ffffff12;box-shadow:0 0 35px #ff4d8825;position:relative;z-index:2;margin:20px auto}
-h1{color:#ffb2cf;font-size:35px}
-.subtitle{color:#f5cbdc;line-height:2}
-.envelope{font-size:85px;margin:25px 0;cursor:pointer;animation:pulse 1.5s infinite}
-button{border:none;border-radius:30px;padding:15px 30px;background:#ed477f;color:white;font-size:18px;cursor:pointer}
-#message{display:none;margin-top:25px;line-height:2.2;color:#ffe2ed}
-.heart{position:fixed;bottom:-30px;animation:float 7s linear infinite;opacity:.7;pointer-events:none}
-@keyframes pulse{50%{transform:scale(1.12)}}
-@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff9a9e,#fad0c4,#ffecd2);color:#fff;text-align:center;min-height:100vh}
+.page{display:none;padding:20px}
+.page.active{display:block}
+.lock-card{background:rgba(255,255,255,.95);color:#333;padding:30px 20px;border-radius:25px;max-width:380px;margin:60px auto;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.lock-card h1{color:#d6336c}
+input{width:90%;padding:14px;border:2px solid #ff8fab;border-radius:15px;font-size:18px;text-align:center;outline:none}
+button{background:#ff4d6d;color:#fff;border:none;padding:13px 30px;border-radius:20px;font-size:18px;margin-top:15px;cursor:pointer}
+.card{background:rgba(255,255,255,.95);color:#333;padding:20px;border-radius:25px;max-width:480px;margin:15px auto}
+.card h1,.card h2{color:#d6336c}
+.card p{color:#333;font-size:17px;line-height:1.8}
+img.main{width:100%;border-radius:20px}
+details{background:#fff0f5;border-radius:15px;padding:12px;margin:10px 0;text-align:right}
+details summary{cursor:pointer;font-weight:bold;color:#d6336c;font-size:18px}
+details p{color:#333;font-size:16px}
+#countBox{display:none}
+#countNum{font-size:80px;color:#d6336c;margin:10px}
 </style>
 </head>
 <body>
-<div id="startHeart" onclick="document.getElementById('startHeart').style.display='none';document.getElementById('songBox').innerHTML='<iframe width=\'0\' height=\'0\' src=\'https://www.youtube.com/embed/xLWb9n2r5OM?autoplay=1&loop=1&playlist=xLWb9n2r5OM&start=197&end=260\' allow=\'autoplay\' frameborder=\'0\'></iframe>';" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#ff5c8a;z-index:10000;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer"><div style="font-size:90px">❤️</div><h2 style="color:white">لدنيا ❤️</h2><p style="color:white;font-size:18px">دوسي على القلب</p></div>
-<div id="songBox"></div>
-<div id="lockScreen" style="position:fixed;top:0;left:0;width:100%;height:100%;background:#ff5c8a;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center"><div style="font-size:60px">🔒❤️</div><h2 style="color:white">لدنيا بس ❤️</h2><p style="color:white">اكتبي كلمة السر</p><input id="passInput" type="text" placeholder="كلمة السر" style="padding:12px 18px;border:none;border-radius:25px;text-align:center;font-size:16px;margin-top:10px;outline:none"><button onclick="if(document.getElementById('passInput').value.toLowerCase()=='love'){document.getElementById('lockScreen').style.display='none';window.scrollTo(0,0)}else{alert('غلط يا قلبي 🥺 حاولي تاني')}" style="margin-top:12px;background:white;color:#ff5c8a;border:none;padding:12px 30px;border-radius:25px;font-size:16px;cursor:pointer">دخول ❤️</button></div>
+
+<div id="lock" class="page active">
+<div class="lock-card">
+<div style="font-size:70px">❤️</div>
+<h1>لدنيا بس ❤️</h1>
+<p>اكتبي الباسورد يا قمر</p>
+<input id="passInput" type="text" placeholder="الباسورد">
+<br><button onclick="checkPass()">دخول ❤️</button>
+<p id="err" style="color:red"></p>
+</div>
+</div>
+
+<div id="countBox" class="page">
+<div class="lock-card">
+<div style="font-size:60px">🥹❤️</div>
+<h1>ثواني يا دودو</h1>
+<p style="font-size:20px">والعظمة هتكون جهزت 🥹✨</p>
+<div id="countNum">5</div>
+</div>
+</div>
+
+<div id="main" class="page">
 <div class="card">
-<img src="IMG-20261211-WA0081.jpg" style="width:100%;border-radius:20px">
-<div style="text-align:right;margin-top:15px"><h3>💖 ذكرياتنا - دوسي على كل واحدة 💖</h3>
-<details style="background:#fff0f5;padding:10px;border-radius:12px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">30/8 - دوسي هنا 💌</summary><p>أول ما اتعرفنا</p></details>
-<details style="background:#fff0f5;padding:10px;border-radius:12px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">4/9 - دوسي هنا 💌</summary><p>أول مرة أقولك بحبك، يوم جمعة</p></details>
-<details style="background:#fff0f5;padding:10px;border-radius:12px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">10/9 - دوسي هنا 💌</summary><p>عرفنا كل حاجة عن بعض، جيت كلمت ماما يوم أربع الساعة 5</p></details>
-<details style="background:#fff0f5;padding:10px;border-radius:12px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">27/9 - دوسي هنا 💌</summary><p>كلمت مامتها</p></details>
-<details style="background:#fff0f5;padding:10px;border-radius:12px;margin:8px 0"><summary style="cursor:pointer;font-weight:bold">1/10 - دوسي هنا 💌</summary><p>يوم خميس، سيبت الملاكمة، وكان تاني شهر لينا مع بعض</p></details>
-<div style="margin-top:22px;text-align:center;background:#fff9e6;border:2px dashed #ffb300;padding:16px;border-radius:20px"><p style="font-size:16px;line-height:1.9;color:#333">يا دنيتي ❤️<br>علولي بقاله <b style="color:#ff5c8a">5 ساعات</b> بيعمل الهدية دي<br>لحد ما تعب، عشانك انتي بس 🥹❤️<br>عشان يشوف ضحكتك</p></div>
-<div style="margin-top:22px;text-align:center"><h3 style="color:#ff5c8a">كلماتي اللي بعشقها ❤️</h3><p style="color:#888;font-size:14px">دوسي على كل كلمة</p>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">دنيتي ❤️</summary><p>انتي دنيتي كلها، مفيش دنيا من غيرك</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">دودو ❤️</summary><p>دودو بتاعتي، دلوعتي وحبيبتي</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">ثغنني ❤️</summary><p>ثغنني الصغنن اللي مجنني</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">بسكوته ❤️</summary><p>بسكوته، أحلى حاجة حلوة في حياتي</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">رهاني الكسبان ❤️</summary><p>راهنت عليكي وكسبت، وكسبت أحلى حاجة في الدنيا</p></details>
-</div></div>
-<div style="margin-top:22px;text-align:center"><h3 style="color:#ff5c8a">كلماتها اللي بحبها ❤️</h3><p style="color:#888;font-size:14px">دوسي على كل كلمة</p>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">بحبك يعلولي 🥹❤️</summary><p>لما بتقوليها، قلبي بيدوب، بحب اسمعها منك كل يوم</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">انت بطلي ❤️</summary><p>وانتي بطلتي ودنيتي كلها، وانا هفضل بطلك على طول</p></details>
+<h1>دنيا ❤️</h1>
+<img class="main" src="https://i.postimg.cc/1tQZp8tR/Whats-App-Image-2025-11-25-at-23-07-07-16f2f58f.jpg">
+<audio controls autoplay loop style="width:100%;margin-top:10px"><source src="https://cdn.pixabay.com/audio/2023/09/11/audio_4c2c3a5b6a.mp3"></audio>
 </div>
-<div style="margin-top:22px;text-align:center"><h3 style="color:#ff5c8a">وعودي ليكي ❤️</h3><p style="color:#888;font-size:14px">دوسي على كل وعد</p>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">أوعدك أفضل جنبك على طول ❤️</summary><p>في الحلوة والمرة، هتلاقيني جنبك</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">أوعدك عمري ما أسيبك ❤️</summary><p>مهما حصل، ايدي في ايدك ومش هسيبها</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">أوعدك أفضل أحبك كل يوم أكتر ❤️</summary><p>كل يوم هحبك أكتر من اللي قبله</p></details>
-<details style="background:#fff0f5;padding:12px;border-radius:14px;margin:8px 0"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">أوعدك تبقي دنيتي على طول ❤️</summary><p>انتي دنيتي، وهتفضلي دنيتي</p></details>
+
+<div class="card">
+<details><summary>💌 رسالة ليكي</summary><p>دنيا، انتي أحلى حاجة حصلتلي، وكل يوم معاكي بيبقى أحلى من اللي قبله. بحبك أوي ❤️</p></details>
+<details><summary>🌹 ليه بحبك؟</summary><p>عشان ضحكتك بتنور يومي، وعشان وجودك بيخليني مرتاح ومبسوط. انتي قلبي كله ❤️</p></details>
+<details><summary>✨ وعد مني</summary><p>أوعدك أفضل جنبك، وأفرحك، وأخلي كل يوم أحلى. انتي دنيتي كلها ❤️</p></details>
 </div>
-<div style="margin-top:22px;text-align:center;background:#fff5f8;border:2px solid #ff5c8a;padding:18px;border-radius:20px"><h3 style="color:#ff2e63;font-size:22px">الوعد الكبير ❤️💍</h3><p style="font-size:16px;line-height:1.8;color:#333">قبل ما أدخل تانية كلية،<br>أوعدك هقرا فاتحتك 🥹❤️</p><details style="background:white;padding:12px;border-radius:14px;margin-top:10px"><summary style="font-weight:bold;color:#d6336c;cursor:pointer">دوسي هنا يا دنيتي ❤️</summary><p style="line-height:1.8">أوعدك قدام ربنا،<br>انتي هتبقي مراتي،<br>وهفضل شايلك في قلبي لحد ما تبقي في بيتي ❤️<br>رهاني الكسبان، كسبت دنيتي كلها</p></details></div>
-<div style="font-size:30px">❤️ 🌹 ❤️</div>
-<h1>For Donia</h1>
-<p class="subtitle">فيه رسالة صغيرة مخصوص ليكي...<br>مستعدة تفتحيها؟ 💌</p>
-<div class="envelope" onclick="openLetter()">💌</div>
-<button onclick="openLetter()">افتحي جوابك ❤️</button>
-<div id="message"><h2 style="color:#ffabc9">إلى Donia ❤️</h2>يمكن الكلام مهما كان جميل مش هيقدر يوصف مكانتك عندي.<br>وجودك في حياتي حكاية مميزة، وكل يوم فيها ذكرى تستاهل تتحفظ.<br>أتمنى نفضل دايمًا سبب في ابتسامة بعض، وربنا يجمعنا في الحلال على خير.<br><br><span style="font-size:28px">❤️ ♾️ ❤️</span><h3>With Love</h3></div>
 </div>
+
 <script>
-function openLetter(){document.getElementById("message").style.display="block"}
-function createHeart(){const h=document.createElement("div");h.className="heart";h.innerHTML=["❤️","💕","💗","💖"][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+"vw";h.style.fontSize=(15+Math.random()*20)+"px";h.style.animationDuration=(5+Math.random()*5)+"s";document.body.appendChild(h);setTimeout(()=>h.remove(),10000)}
-setInterval(createHeart,500)
+function checkPass(){
+var v=document.getElementById('passInput').value.trim().toLowerCase();
+if(v=='love'){
+document.getElementById('lock').classList.remove('active');
+document.getElementById('countBox').classList.add('active');
+var n=5;
+document.getElementById('countNum').innerText=n;
+var t=setInterval(function(){
+n--;
+document.getElementById('countNum').innerText=n;
+if(n<=0){
+clearInterval(t);
+document.getElementById('countBox').classList.remove('active');
+document.getElementById('main').classList.add('active');
+}
+},1000);
+}else{
+document.getElementById('err').innerText='الباسورد غلط يا قمر، جربي تاني ❤️';
+}
+}
 </script>
 </body>
-  </html>
-  
+</html>
