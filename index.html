@@ -14,7 +14,7 @@ body{margin:0;font-family:Arial;background:linear-gradient(135deg,#ff9a9e,#fad0c
 input{width:90%;padding:14px;border:2px solid #ff8fab;border-radius:15px;font-size:18px;text-align:center}
 button{background:#ff4d6d;color:#fff;border:none;padding:13px 30px;border-radius:20px;font-size:18px;margin-top:15px}
 .card{background:#fff;color:#333;padding:20px;border-radius:25px;max-width:480px;margin:15px auto}
-.card h1,.card h2{color:#d6336c}
+.card h1,.card h2,.card h3{color:#d6336c}
 .card p{color:#333;font-size:17px;line-height:1.8}
 img.main{width:100%;border-radius:20px}
 details{background:#fff0f5;border-radius:15px;padding:12px;margin:10px 0;text-align:right}
@@ -30,9 +30,10 @@ details p{color:#333 !important;font-size:16px}
 <div style="font-size:70px">❤️</div>
 <h1>لدنيا بس ❤️</h1>
 <p>اكتبي الباسورد يا قمر</p>
-<p>الباسورد هو : donia</p>
-<input id="passInput" type="text" placeholder="اكتبي donia هنا">
-<br><button onclick="checkPass()">دخول ❤️</button>
+<p>الباسورد هو : love</p>
+<input id="passInput" type="text" placeholder="اكتبي love هنا">
+<br>
+<button onclick="var v=document.getElementById('passInput').value.trim().toLowerCase(); if(v=='love'||v=='donia'||v=='1234'||v=='دنيا'){document.getElementById('lock').style.display='none';document.getElementById('countBox').style.display='block';var n=5;document.getElementById('countNum').innerText=n;var t=setInterval(function(){n--;document.getElementById('countNum').innerText=n;if(n<=0){clearInterval(t);document.getElementById('countBox').style.display='none';document.getElementById('main').style.display='block';}},1000);}else{document.getElementById('err').innerText='الباسورد غلط، اكتبي love ❤️';}">دخول ❤️</button>
 <p id="err" style="color:red"></p>
 </div>
 </div>
@@ -49,10 +50,16 @@ details p{color:#333 !important;font-size:16px}
 <div id="main" class="page">
 <div class="card">
 <h1>دنيا ❤️</h1>
-<img class="main" src="IMG-20261211-WA0000.jpg">
+<img class="main" src="IMG-20261211-WA0081.jpg">
 <h2>🎵 أغنيتنا - يا حياة الروح</h2>
 <p>هات ايدك تحضن ايدي ❤️</p>
 <iframe width="100%" height="80" src="https://www.youtube.com/embed/xLWb9n2r5OM?autoplay=1&start=117&end=177&loop=1&playlist=xLWb9n2r5OM" frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<div class="card">
+<h2>دنيتي القمر ❤️</h2>
+<img class="main" src="IMG-20260912-WA0002.jpg">
+<p>أحلى قمر في حياتي 🥹❤️</p>
 </div>
 
 <div class="card">
@@ -63,29 +70,48 @@ details p{color:#333 !important;font-size:16px}
 <details><summary>💌 27/9</summary><p>أكتر يوم اتجرأت فيه في حياتي، وجيت كلمت مامتك، وشوفتك قدامي، وشربتني عصير وماية في الكوباية، مع إني كنت عاوز عصير مانجة 😂❤️</p></details>
 <details><summary>💌 1/10</summary><p>كان يوم خميس، وسيبت الملاكمة وكان عشان خاطرك، وكان تاني شهر لينا مع بعض ❤️</p></details>
 </div>
+
+<div class="card">
+<h2>كلماتي اللي بعشقها ❤️</h2>
+<details><summary>دنيتي ❤️</summary><p>انتي دنيتي كلها، مفيش دنيا من غيرك</p></details>
+<details><summary>دودو ❤️</summary><p>دودو بتاعتي، دلوعتي وحبيبتي</p></details>
+<details><summary>ثغنني ❤️</summary><p>ثغنني الصغنن اللي مجنني</p></details>
+<details><summary>بسكوته ❤️</summary><p>بسكوته، أحلى حاجة حلوة في حياتي</p></details>
+<details><summary>رهاني الكسبان ❤️</summary><p>راهنت عليكي وكسبت، وكسبت أحلى حاجة في الدنيا</p></details>
 </div>
 
-<script>
-function checkPass(){
-var v=document.getElementById('passInput').value.trim().toLowerCase();
-if(v=='donia' || v=='love' || v=='1234' || v=='دنيا'){
-document.getElementById('lock').classList.remove('active');
-document.getElementById('countBox').classList.add('active');
-var n=5;
-document.getElementById('countNum').innerText=n;
-var t=setInterval(function(){
-n--;
-document.getElementById('countNum').innerText=n;
-if(n<=0){
-clearInterval(t);
-document.getElementById('countBox').classList.remove('active');
-document.getElementById('main').classList.add('active');
-}
-},1000);
-}else{
-document.getElementById('err').innerText='الباسورد غلط، اكتبي donia ❤️';
-}
-}
-</script>
+<div class="card">
+<h2>كلماتها اللي بحبها ❤️</h2>
+<details><summary>بحبك يعلولي 🥹❤️</summary><p>لما بتقوليها، قلبي بيدوب، بحب اسمعها منك كل يوم</p></details>
+<details><summary>انت بطلي ❤️</summary><p>وانتي بطلتي ودنيتي كلها، وانا هفضل بطلك على طول</p></details>
+</div>
+
+<div class="card">
+<h2>وعودي ليكي ❤️</h2>
+<details><summary>أوعدك أفضل جنبك على طول ❤️</summary><p>في الحلوة والمرة، هتلاقيني جنبك</p></details>
+<details><summary>أوعدك عمري ما أسيبك ❤️</summary><p>مهما حصل، ايدي في ايدك ومش هسيبها</p></details>
+<details><summary>أوعدك أفضل أحبك كل يوم أكتر ❤️</summary><p>كل يوم هحبك أكتر من اللي قبله</p></details>
+<details><summary>أوعدك تبقي دنيتي على طول ❤️</summary><p>انتي دنيتي، وهتفضلي دنيتي</p></details>
+</div>
+
+<div class="card" style="border:2px solid #ff5c8a">
+<h2>الوعد الكبير ❤️💍</h2>
+<p>قبل ما أدخل تانية كلية،<br>أوعدك هقرا فاتحتك 🥹❤️</p>
+<details><summary>دوسي هنا يا دنيتي ❤️</summary><p>أوعدك قدام ربنا،<br>انتي هتبقي مراتي،<br>وهفضل شايلك في قلبي لحد ما تبقي في بيتي ❤️<br>رهاني الكسبان، كسبت دنيتي كلها</p></details>
+</div>
+
+<div class="card" style="background:#fff9e6;border:2px dashed #ffb300">
+<p style="font-size:16px;line-height:1.9;color:#333">يا دنيتي ❤️<br>علولي بقاله <b style="color:#ff5c8a">5 ساعات</b> بيعمل الهدية دي<br>لحد ما تعب، عشانك انتي بس 🥹❤️<br>عشان يشوف ضحكتك</p>
+</div>
+
+<div class="card" style="border:2px solid #ff5c8a">
+<h2>رسالتي ليكي 💌</h2>
+<h3>إلى Donia ❤️</h3>
+<p>يمكن الكلام مهما كان جميل مش هيقدر يوصف مكانتك عندي.<br>وجودك في حياتي حكاية مميزة، وكل يوم فيها ذكرى تستاهل تتحفظ.<br>أتمنى نفضل دايمًا سبب في ابتسامة بعض، وربنا يجمعنا في الحلال على خير.</p>
+<p style="font-size:28px">❤️ ♾️ ❤️</p>
+<p>With Love - علاء</p>
+</div>
+
+</div>
 </body>
-</html>
+  </html>
