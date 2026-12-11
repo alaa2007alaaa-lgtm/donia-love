@@ -30,7 +30,8 @@ details p{color:#333 !important;font-size:16px}
 <div style="font-size:70px">❤️</div>
 <h1>لدنيا بس ❤️</h1>
 <p>اكتبي الباسورد يا قمر</p>
-<input id="passInput" type="text" placeholder="الباسورد">
+<p>الباسورد هو : donia</p>
+<input id="passInput" type="text" placeholder="اكتبي donia هنا">
 <br><button onclick="checkPass()">دخول ❤️</button>
 <p id="err" style="color:red"></p>
 </div>
@@ -49,4 +50,42 @@ details p{color:#333 !important;font-size:16px}
 <div class="card">
 <h1>دنيا ❤️</h1>
 <img class="main" src="IMG-20261211-WA0000.jpg">
-<h2>🎵 أغنيتنا - يا حياة الروح
+<h2>🎵 أغنيتنا - يا حياة الروح</h2>
+<p>هات ايدك تحضن ايدي ❤️</p>
+<iframe width="100%" height="80" src="https://www.youtube.com/embed/xLWb9n2r5OM?autoplay=1&start=117&end=177&loop=1&playlist=xLWb9n2r5OM" frameborder="0" allow="autoplay"></iframe>
+</div>
+
+<div class="card">
+<h2>ذكرياتنا ❤️</h2>
+<details><summary>💌 30/8</summary><p>أول يوم دخلت كلمتها فيه ❤️</p></details>
+<details><summary>💌 4/9</summary><p>أول يوم هي قالتلي فيه بحبك، وكان يوم جمعة، وكانت عند خالتها في اسكندرية، وكنت طاير من الفرحة 🥺❤️</p></details>
+<details><summary>💌 10/9</summary><p>عرفنا كل حاجة عن بعض ❤️</p></details>
+<details><summary>💌 27/9</summary><p>أكتر يوم اتجرأت فيه في حياتي، وجيت كلمت مامتك، وشوفتك قدامي، وشربتني عصير وماية في الكوباية، مع إني كنت عاوز عصير مانجة 😂❤️</p></details>
+<details><summary>💌 1/10</summary><p>كان يوم خميس، وسيبت الملاكمة وكان عشان خاطرك، وكان تاني شهر لينا مع بعض ❤️</p></details>
+</div>
+</div>
+
+<script>
+function checkPass(){
+var v=document.getElementById('passInput').value.trim().toLowerCase();
+if(v=='donia' || v=='love' || v=='1234' || v=='دنيا'){
+document.getElementById('lock').classList.remove('active');
+document.getElementById('countBox').classList.add('active');
+var n=5;
+document.getElementById('countNum').innerText=n;
+var t=setInterval(function(){
+n--;
+document.getElementById('countNum').innerText=n;
+if(n<=0){
+clearInterval(t);
+document.getElementById('countBox').classList.remove('active');
+document.getElementById('main').classList.add('active');
+}
+},1000);
+}else{
+document.getElementById('err').innerText='الباسورد غلط، اكتبي donia ❤️';
+}
+}
+</script>
+</body>
+</html>
